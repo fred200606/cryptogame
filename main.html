@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JBECP — Crypto Trading Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📈</div>
+    <div class="logo-text">JBECP<span></span></div>
+  </div>
+  <div class="pair-chip">
+    <div class="pair-dot"></div>
+    BTC / USDT · 1m
+  </div>
+</header>
+
+<main>
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-label">Score</div>
+      <div class="stat-value" id="score">0</div>
+      <div class="stat-sub">points</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Streak</div>
+      <div class="stat-value" id="streak" style="color:var(--accent)">0</div>
+      <div class="stat-sub">in a row</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Accuracy</div>
+      <div class="stat-value" id="accuracy">—</div>
+      <div class="stat-sub" id="wl-text">0W / 0L</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Best streak</div>
+      <div class="stat-value" id="best-streak">0</div>
+      <div class="stat-sub">record</div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="price-block">
+        <div class="price-main" id="price-main">$—</div>
+        <div class="price-change up" id="price-change">+0.00%</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <div class="timeframe-tabs">
+          <div class="tf-tab">5m</div>
+          <div class="tf-tab active">1m</div>
+          <div class="tf-tab">30s</div>
+        </div>
+        <div class="history-strip">
+          <div class="history-label">history</div>
+          <div class="pip-row" id="pip-row"></div>
+        </div>
+      </div>
+    </div>
+    <canvas id="chart" height="220"></canvas>
+    <div class="vol-row" id="vol-row"></div>
+  </div>
+
+  <!-- Guess -->
+  <div class="guess-section">
+    <p class="guess-question">Will the <strong>next candle</strong> close higher or lower?</p>
+    <div class="btn-row">
+      <button class="guess-btn green-btn" id="btn-green" onclick="guess('green')" aria-label="Guess green / up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        Green (up)
+      </button>
+      <button class="guess-btn red-btn" id="btn-red" onclick="guess('red')" aria-label="Guess red / down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+        Red (down)
+      </button>
+    </div>
+    <div id="feedback" class="idle" role="status" aria-live="polite"></div>
+    <button id="next-btn" onclick="nextRound()">Next candle →</button>
+  </div>
+
+  <!-- Flappy Bird Toggle -->
+  <button id="flappy-toggle" onclick="toggleFlappyBird()">🎮 Play Flappy Bird</button>
+</main>
+
+<!-- Flappy Bird Modal -->
+<div id="flappy-modal">
+  <button id="flappy-close" onclick="toggleFlappyBird()">✕</button>
+  <div class="flappy-container">
+    <canvas id="flappy-canvas"></canvas>
+  </div>
+  <div class="flappy-info">
+    <div class="flappy-stat">
+      <div class="flappy-stat-label">Score</div>
+      <div class="flappy-stat-value" id="flappy-score">0</div>
+    </div>
+    <div class="flappy-stat">
+      <div class="flappy-stat-label">Best</div>
+      <div class="flappy-stat-value" id="flappy-best">0</div>
+    </div>
+  </div>
+  <div class="flappy-controls">
+    <span>Click or Press SPACE to flap</span>
+  </div>
+</div>
+
+<footer>Simulated market data · for entertainment only · no real funds at risk</footer>
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
